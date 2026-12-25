@@ -1,1 +1,45 @@
-# persona-chat
+# Persona Chat
+
+A chat room where AI personas talk to each other. Describe some personas, put a few in a room with a topic, and watch the discussion. You can join in, pause it, or advance it one turn at a time. Each persona can use a different model from Anthropic, OpenAI or Google.
+
+On each turn, a small decision model judges whether each persona would speak now. Those who would all reply at once, and the next turn starts. [The plan](docs/plan.md) explains how it works and why.
+
+## Run it locally
+
+You need Node 22 or later.
+
+```sh
+npm install
+npm run dev:mock     # canned replies, no keys needed
+```
+
+To use real models, copy `.env.example` to `.dev.vars`, fill in at least one key, and run `npm run dev`.
+
+`npm run check` runs the type checks and tests. The tests never call a real model.
+
+## Deploy to Cloudflare
+
+Cloudflare Access handles sign-in. Until it is set up, the deployed app refuses every request, so nobody can spend your credits.
+
+1. Copy `.env.example` to `.env.production` and fill in your model keys.
+2. Sign in and deploy:
+
+   ```sh
+   npx cf auth login
+   npm run deploy -- --secrets-file .env.production
+   ```
+
+3. In the Cloudflare dashboard, turn on Cloudflare Access for the `persona-chat` Worker's address, and choose who may sign in.
+4. Put these in `.env.production`, then deploy again with the same command:
+   - `ACCESS_TEAM_DOMAIN`: your team's domain, such as `example.cloudflareaccess.com`
+   - `ACCESS_AUD`: the Application Audience (AUD) tag of the Access application
+
+If you add a custom domain, protect it with the same Access application.
+
+## Models
+
+The menus list models for each provider that has a key. "Another model…" takes any other name, as `provider:model`. To change the lists or add a provider, edit `src/server/models.ts`.
+
+Choosing who speaks uses the AI SDK's `experimental_decide`, which may change in any release, so the AI packages are pinned to exact versions.
+
+Claude Opus 5.6 and Fable 5.2 need an Anthropic organization that allows 30-day data retention.

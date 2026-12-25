@@ -36,7 +36,7 @@ Durable Objects hold everything, so there is no database to create before deploy
 
 - A room pauses after a set number of turns (20 unless changed).
 - A room pauses when nobody has it open.
-- Without Access settings, a deployed app refuses every request.
+- Without Access settings, a deployed app refuses every request. Only the local modes in `cloudflare.config.ts` skip sign-in.
 
 ## Not in the first version
 
