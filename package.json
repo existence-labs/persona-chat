@@ -2,12 +2,13 @@
   "name": "persona-chat",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "vite",
     "dev:mock": "vite --mode mock",
     "build": "vite build",
     "types": "cf workers types",
-    "check": "npm run types && tsc && vitest run",
+    "check": "bun run types && tsc && vitest run",
     "test": "vitest run",
     "deploy": "vite build && cf deploy --prebuilt"
   },
