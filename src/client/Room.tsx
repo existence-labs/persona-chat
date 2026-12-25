@@ -33,10 +33,17 @@ const PAUSED: Record<PauseReason, string> = {
   limit: "Paused at this room's turn limit. Press Play to go on.",
   unwatched: "Paused because nobody had the room open.",
   error: "Paused because nobody could reply. See the personas for the reason.",
-  restarted: "Paused because the server restarted. Unfinished replies were lost.",
+  restarted:
+    "Paused because the server restarted. Unfinished replies were lost.",
 };
 
-export function Room({ id, onSettings }: { id: string; onSettings: () => void }) {
+export function Room({
+  id,
+  onSettings,
+}: {
+  id: string;
+  onSettings: () => void;
+}) {
   const { view, connected, send } = useRoom(id);
   if (view === "deleted") {
     return <p className="empty">This room has been deleted.</p>;
@@ -90,6 +97,7 @@ function Transcript({ view }: { view: LiveRoom }) {
   const atEnd = useRef(true);
   const lastTop = useRef(0);
   // Follow the conversation, unless the reader has scrolled up.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs whenever the view changes, though it reads only the page
   useEffect(() => {
     const el = ref.current;
     if (el && atEnd.current) el.scrollTop = el.scrollHeight;

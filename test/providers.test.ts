@@ -34,7 +34,14 @@ const turn = (decisionModel: string): Turn => ({
   },
   personas: [persona("")],
   messages: [
-    { id: 1, personaId: "bob", name: "Bob", text: "Tea", turn: 1, createdAt: 0 },
+    {
+      id: 1,
+      personaId: "bob",
+      name: "Bob",
+      text: "Tea",
+      turn: 1,
+      createdAt: 0,
+    },
     { id: 2, personaId: "ada", name: "Ada", text: "No", turn: 1, createdAt: 0 },
   ],
   signal: new AbortController().signal,

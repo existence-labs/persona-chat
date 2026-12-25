@@ -199,11 +199,12 @@ describe("a room", () => {
     await visitor.paused("limit");
     expect(visitor.said).toHaveLength(2);
     expect(visitor.of("status").at(-1)).toBeDefined();
-    expect(visitor.of("status").filter((e) => e.status.state === "failed"))
-      .toMatchObject([
-        { personaId: bad.id, status: { error: "This model is broken" } },
-        { personaId: bad.id },
-      ]);
+    expect(
+      visitor.of("status").filter((e) => e.status.state === "failed"),
+    ).toMatchObject([
+      { personaId: bad.id, status: { error: "This model is broken" } },
+      { personaId: bad.id },
+    ]);
   });
 
   it("pauses when every model fails", async () => {
@@ -281,7 +282,10 @@ describe("the API", () => {
     const p = await persona("x");
     expect(
       await api("POST", "/personas", { ...p, name: "a]: b" }),
-    ).toMatchObject({ status: 400, body: { error: "name: can't contain [ or ]" } });
+    ).toMatchObject({
+      status: 400,
+      body: { error: "name: can't contain [ or ]" },
+    });
     expect((await api("POST", "/rooms", roomInput([]))).status).toBe(400);
     expect(
       (await api("POST", "/rooms", roomInput([{ ...p, id: "gone" }]))).status,

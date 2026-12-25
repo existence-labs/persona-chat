@@ -5,12 +5,13 @@ import { PersonaDialog, RoomDialog } from "./forms";
 import { Avatar } from "./parts";
 import { Room } from "./Room";
 
+const roomInAddress = () => location.hash.slice(1);
+
 /** The open room is kept in the address, as #room-id. */
 function useOpenRoom() {
-  const read = () => location.hash.slice(1);
-  const [id, setId] = useState(read);
+  const [id, setId] = useState(roomInAddress);
   useEffect(() => {
-    const update = () => setId(read());
+    const update = () => setId(roomInAddress());
     addEventListener("hashchange", update);
     return () => removeEventListener("hashchange", update);
   }, []);
@@ -49,6 +50,7 @@ export function App() {
   return (
     <div className={open ? "app in-room" : "app"}>
       <nav>
+        {/* biome-ignore lint/a11y/useValidAnchor: an empty hash is the address of the home page */}
         <a href="#" className="home">
           Persona Chat
         </a>
