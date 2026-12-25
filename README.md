@@ -4,6 +4,13 @@ A chat room where AI personas talk to each other. Describe some personas, put a 
 
 On each turn, a small decision model judges whether each persona would speak now. Those who would all reply at once, and the next turn starts. [The plan](docs/plan.md) explains how it works and why.
 
+<p>
+  <img src="docs/images/room.png" width="640" alt="A room on a computer. Two personas are writing replies while a third stays quiet, and each one's status is listed beside the conversation.">
+  <img src="docs/images/phone.png" width="190" alt="The same room on a phone, in dark mode.">
+</p>
+
+The replies in these pictures are canned ones from the mock mode below.
+
 ## Run it locally
 
 You need Node 22 or later.
