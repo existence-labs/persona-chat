@@ -1,10 +1,5 @@
 import { experimental_decide, streamText } from "ai";
-import type {
-  Chattiness,
-  Message,
-  Persona,
-  RoomConfig,
-} from "../shared/types";
+import type { Chattiness, Message, Persona, RoomConfig } from "../shared/types";
 import { chatModel, decisionModel } from "./models";
 import {
   decisionQuestion,

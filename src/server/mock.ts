@@ -45,8 +45,8 @@ export function mockChatModel() {
       if (text.includes("[fail]")) throw new Error("This model is broken");
       const fast = text.includes("[fast]");
       await sleep(text.includes("[slow]") ? 300 : fast ? 0 : 700);
-      const words = REPLIES[Math.floor(Math.random() * REPLIES.length)]!
-        .split(/(?<= )/);
+      const words =
+        REPLIES[Math.floor(Math.random() * REPLIES.length)]!.split(/(?<= )/);
       return {
         stream: simulateReadableStream({
           initialDelayInMs: 0,

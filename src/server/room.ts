@@ -107,13 +107,17 @@ export class Room extends DurableObject<Env> {
     }
     switch (command?.type) {
       case "play":
-        return this.play(watcher.roomId);
+        this.play(watcher.roomId);
+        break;
       case "pause":
-        return this.pause("user");
+        this.pause("user");
+        break;
       case "step":
-        return this.step(watcher.roomId);
+        this.step(watcher.roomId);
+        break;
       case "say":
-        return this.say(watcher, command.text);
+        this.say(watcher, command.text);
+        break;
     }
   }
 

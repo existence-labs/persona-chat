@@ -62,7 +62,8 @@ export function history(persona: Persona, messages: Message[]): ModelMessage[] {
   if (out[out.length - 1]!.role === "assistant") {
     out.push({
       role: "user",
-      content: "(Nobody else has spoken since. Carry on if you have more to add.)",
+      content:
+        "(Nobody else has spoken since. Carry on if you have more to add.)",
     });
   }
   return out;

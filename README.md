@@ -22,7 +22,7 @@ bun run dev:mock     # canned replies, no keys needed
 
 To use real models, copy `.env.example` to `.dev.vars`, fill in at least one key, and run `bun run dev`.
 
-`bun run check` runs the type checks and tests. The tests never call a real model.
+`bun run check` runs Biome, the type check and the tests. `bunx biome check --write` fixes formatting and import order. The tests never call a real model.
 
 ## Deploy to Cloudflare
 
