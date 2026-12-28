@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2024",
-    "lib": [
-      "ES2024",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
@@ -14,16 +10,8 @@
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": [
-      "vite/client",
-      "@cloudflare/vitest-plugin/types"
-    ],
+    "types": ["vite/client", "@cloudflare/vitest-plugin/types"],
     "allowImportingTsExtensions": true
   },
-  "include": [
-    "src",
-    "test",
-    "*.ts",
-    ".cloudflare/types"
-  ]
+  "include": ["src", "test", "*.ts", ".cloudflare/types"]
 }

@@ -45,13 +45,7 @@ export type PersonaStatus =
   | { state: "failed"; error: string };
 
 export type PauseReason =
-  | "new"
-  | "user"
-  | "silence"
-  | "limit"
-  | "unwatched"
-  | "error"
-  | "restarted";
+  "new" | "user" | "silence" | "limit" | "unwatched" | "error" | "restarted";
 
 export interface RoomState {
   /** Whether another turn follows this one */

@@ -13,16 +13,16 @@ The replies in these pictures are canned ones from the mock mode below.
 
 ## Run it locally
 
-You need Node 22 or later.
+You need [Bun](https://bun.com) 1.4 or later, which installs the packages and runs the scripts, and Node 22.19 or later, which the Cloudflare tools run on.
 
 ```sh
-npm install
-npm run dev:mock     # canned replies, no keys needed
+bun install
+bun run dev:mock     # canned replies, no keys needed
 ```
 
-To use real models, copy `.env.example` to `.dev.vars`, fill in at least one key, and run `npm run dev`.
+To use real models, copy `.env.example` to `.dev.vars`, fill in at least one key, and run `bun run dev`.
 
-`npm run check` runs the type checks and tests. The tests never call a real model.
+`bun run check` runs Biome, the type check and the tests. `bunx biome check --write` fixes formatting and import order. The tests never call a real model.
 
 ## Deploy to Cloudflare
 
@@ -32,8 +32,8 @@ Cloudflare Access handles sign-in. Until it is set up, the deployed app refuses 
 2. Sign in and deploy:
 
    ```sh
-   npx cf auth login
-   npm run deploy -- --secrets-file .env.production
+   bunx cf auth login
+   bun run deploy --secrets-file .env.production
    ```
 
 3. In the Cloudflare dashboard, turn on Cloudflare Access for the `persona-chat` Worker's address, and choose who may sign in.

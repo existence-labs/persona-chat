@@ -51,7 +51,9 @@ describe("history", () => {
       const roles = history(ada, messages).map((m) => m.role);
       expect(roles[0]).toBe("user");
       expect(roles.at(-1)).toBe("user");
-      roles.slice(1).forEach((role, i) => expect(role).not.toBe(roles[i]));
+      roles.slice(1).forEach((role, i) => {
+        expect(role).not.toBe(roles[i]);
+      });
     }
   });
 });
