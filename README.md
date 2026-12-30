@@ -13,7 +13,7 @@ The replies in these pictures are canned ones from the mock mode below.
 
 ## Run it locally
 
-You need [Bun](https://bun.com) 1.4 or later, which installs the packages and runs the scripts, and Node 22.19 or later, which the Cloudflare tools run on.
+You need [Bun](https://bun.com) 1.5 or later, which installs the packages and runs the scripts, and Node 26 or later, which the Cloudflare tools run on.
 
 ```sh
 bun install
